@@ -1220,6 +1220,96 @@
         ]
     };
 
+    /* ---- PT Appointment Confirmation / No-Show Prevention (UnityPoint Grinnell) ---- */
+    const UNITYPOINT_PT_AR_TEMPLATE = {
+        id: 'unitypoint-pt-appt-confirm',
+        name: 'PT Appointment Confirmation (No-Show Prevention)',
+        meta: '2 touches · 5 days',
+        journey: [
+            {
+                day: '5 Days Out', offset: -5, title: 'Appointment Confirmation + Barriers', questions: 3,
+                summary: 'Interactive confirm/reschedule with transportation barrier; front desk callback.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi {patient}, this is {hospital}. We're reaching out about your upcoming Physical Therapy appointment so we can help you keep it — or change it if you need to.",
+                        "Before we continue, can you confirm who we are texting with? Are you the patient, a caregiver, or did we reach the wrong number?"
+                    ], choices: [{ text: "Yes this is {patient}", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Thank you, {patient}.",
+                        "You have a Physical Therapy appointment on Tuesday, March 10 at 10:00 AM at the {hospital} Therapy Clinic, 210 Fourth Avenue, Grinnell. Please plan to arrive 15 minutes early.",
+                        "Will you be able to make this appointment, or do you need to reschedule or cancel?"
+                    ], choices: [{ text: "I need to reschedule — my daughter can't drive me that day", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Thank you for letting us know. Someone from our front desk will call you shortly to help find a better time. This helps us free that slot for another patient who can come in.",
+                        "Is transportation usually hard for getting to Physical Therapy, or was this just a one-time issue?"
+                    ], choices: [{ text: "Usually hard — I depend on my daughter for rides and parking is tough for me", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Thank you for sharing that. We'll note the transportation concern so our team can talk through options when they call you.",
+                        "Once we get you a new appointment time, please arrive 15 minutes early and bring a current medication list if you have one.",
+                        "Please note: if you are having a medical emergency, call 911 or go to the nearest emergency department. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day."
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: '1 Day Out', offset: -1, title: 'Day-Before Reminder', questions: 2,
+                summary: 'Short reminder; catches last-minute ride risk before a no-show.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi {patient}, this is {hospital} with a reminder about your Physical Therapy appointment tomorrow.",
+                        "Your appointment is tomorrow, Wednesday, March 11 at 10:00 AM at the {hospital} Therapy Clinic, 210 Fourth Avenue, Grinnell. Please arrive 15 minutes early.",
+                        "Are you still planning to come, or do you need help getting there?"
+                    ], choices: [{ text: "I think so but I'm still worried about getting a ride", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Thank you for letting us know. Someone from our front desk will call you shortly to help with tomorrow's appointment and transportation options.",
+                        "If your plans change, please reply here or call the Therapy Clinic so we can offer your time to another patient.",
+                        "Please note: if you are having a medical emergency, call 911 or go to the nearest emergency department. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day."
+                    ], choices: [] }
+                ]
+            }
+        ]
+    };
+    UNITYPOINT_PT_AR_TEMPLATE.steps = UNITYPOINT_PT_AR_TEMPLATE.journey[0].steps;
+
+    /* ---- Surgery Post-Discharge (UnityPoint Grinnell) ---- */
+    const UNITYPOINT_SURGERY_PD_TEMPLATE = {
+        id: 'unitypoint-surgery-pd',
+        name: 'Surgery Post-Discharge',
+        steps: [
+            { id: '0.0', messages: [
+                "Hi {patient}, this is {hospital}. We're checking in after your recent surgery to see how you are recovering at home. We have a few short questions. Thank you for choosing {hospital}.",
+                "Before we start, can you confirm who we are texting with? Are you the patient, a caregiver, or did we reach the wrong number?"
+            ], choices: [{ text: "Yes this is {patient}", next: '1.0' }] },
+            { id: '1.0', messages: [
+                "Thank you, {patient}. Reply STOP anytime to opt out.",
+                "How are you feeling now compared to when you left the hospital after surgery?"
+            ], choices: [{ text: "Worse — the incision pain is sharper today and I feel more wiped out", next: '2.0' }] },
+            { id: '2.0', messages: [
+                "Ok, thanks for letting us know. We will have someone on our care team call you back shortly. If you feel you are having a serious medical issue, please contact your doctor's office, call 911, or go to the nearest emergency department.",
+                "When you left, you received instructions about your wound care, activity limits, and what to watch for at home. Do you feel you understand those instructions?"
+            ], choices: [{ text: "Yes I think I understand them", next: '3.0' }] },
+            { id: '3.0', messages: [
+                "Thanks for letting us know.",
+                "Were you able to pick up all of your prescribed medications after surgery?"
+            ], choices: [{ text: "Yes I got them from the pharmacy", next: '4.0' }] },
+            { id: '4.0', messages: [
+                "That's great to hear.",
+                "Do you have any questions about your medications — for example dose, timing, or side effects?"
+            ], choices: [{ text: "Yes I wasn't sure if I should keep taking the pain medicine with my blood pressure pills", next: '5.0' }] },
+            { id: '5.0', messages: [
+                "Ok, we will have someone on our care team call you back shortly to discuss your medications.",
+                "It is important to follow up with your surgeon or primary doctor after surgery. Have you been able to schedule your follow-up appointment?"
+            ], choices: [{ text: "No not yet, I wasn't sure who to call", next: '6.0' }] },
+            { id: '6.0', messages: [
+                "Thanks for letting us know. Would you like help scheduling that follow-up?"
+            ], choices: [{ text: "Yes please, I'd appreciate help getting it scheduled", next: '7.0' }] },
+            { id: '7.0', messages: [
+                "Ok, we will have someone on our care team call you to help schedule your follow-up.",
+                "Thank you for participating in this check-in. Your care team only needs to call when something like this needs attention — so nurses can focus on patients who need them most.",
+                "Please note: if you have an urgent medical problem or concern, please contact your doctor's office, call 911, or go to the nearest emergency department. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day."
+            ], choices: [] }
+        ]
+    };
+
     // Bundled library: add new demos alongside existing clinical programs; never wipe them.
     // Cedars numeric inpatient template intentionally retired (conversational TCM covers inpatient).
     const BUNDLED_TEMPLATES = [
@@ -1234,7 +1324,9 @@
         BH_PREVISIT_TEMPLATE,
         IBHH_ENROLLMENT_TEMPLATE,
         WESTMINSTER_LTC_TEMPLATE,
-        ENDOSCOPY_PREASSESS_TEMPLATE
+        ENDOSCOPY_PREASSESS_TEMPLATE,
+        UNITYPOINT_PT_AR_TEMPLATE,
+        UNITYPOINT_SURGERY_PD_TEMPLATE
     ];
 
     const RETIRED_TEMPLATE_IDS = new Set([
@@ -1259,7 +1351,9 @@
         [IP_PDO_VMFHS_TEMPLATE.id]: { patient: "Margaret", hospital: "Virginia Mason Franciscan Health" },
         [IBHH_ENROLLMENT_TEMPLATE.id]: { patient: "Kenny", hospital: "Riverside Behavioral Health" },
         [WESTMINSTER_LTC_TEMPLATE.id]: { patient: "Michael", hospital: "Westminster Senior Living Community" },
-        [ENDOSCOPY_PREASSESS_TEMPLATE.id]: { patient: "Linda", hospital: "Summit Gastroenterology" }
+        [ENDOSCOPY_PREASSESS_TEMPLATE.id]: { patient: "Linda", hospital: "Summit Gastroenterology" },
+        [UNITYPOINT_PT_AR_TEMPLATE.id]: { patient: "Dorothy", hospital: "UnityPoint Health Grinnell" },
+        [UNITYPOINT_SURGERY_PD_TEMPLATE.id]: { patient: "Harold", hospital: "UnityPoint Health Grinnell" }
     };
 
 
