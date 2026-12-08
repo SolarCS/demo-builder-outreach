@@ -61,7 +61,7 @@ Dropdown templates (conversational AI / natural-language patient replies):
 - **IBHH Program Enrollment** — Riverside Behavioral Health Integrated Behavioral Health enroll + wellness/meds check-in (from voice Outreach 1)
 - **Westminster LTC Post-Discharge** — senior living / LTC series (24h, 48h, Day 7, Day 14) for meds, home health, PCP, and facility return vs hospital
 - **Endoscopy Pre-Procedure Assessment** — GI clinic 5-question pre-visit screen (health history, sedation, medicines, bowel prep, help getting ready)
-- **PT Appointment Confirmation (No-Show Prevention)** — UnityPoint Health Grinnell Physical Therapy pre-care (5 days out confirm/reschedule + transportation barriers; 1 day out reminder)
+- **PT Appointment Confirmation (No-Show Prevention)** — UnityPoint Health Grinnell Physical Therapy pre-care with three demo paths: Epic Confirm (SIU-style confirmation ack), Reschedule Help (callback + transportation barriers), and 1 Day Out reminder with visit instructions
 - **Surgery Post-Discharge** — UnityPoint Health Grinnell surgery recovery check-in with feeling, instructions, meds, and follow-up escalations
 
 Those three auto-set Patient = `Maria` and Hospital = `Beyond Health` (change Hospital for other prospects).  
@@ -71,7 +71,7 @@ IP PDO - VMFHS auto-sets Hospital = `Virginia Mason Franciscan Health`.
 IBHH Program Enrollment auto-sets Patient = `Kenny` and Hospital = `Riverside Behavioral Health`.  
 Westminster LTC Post-Discharge auto-sets Patient = `Michael` and Hospital = `Westminster Senior Living Community`.  
 Endoscopy Pre-Procedure Assessment auto-sets Patient = `Linda` and Hospital = `Summit Gastroenterology`.  
-PT Appointment Confirmation auto-sets Patient = `Dorothy` and Hospital = `UnityPoint Health Grinnell` (day pills: 5 Days Out / 1 Day Out).  
+PT Appointment Confirmation auto-sets Patient = `Dorothy` and Hospital = `UnityPoint Health Grinnell` (day pills: Epic Confirm / Reschedule Help / 1 Day Out).  
 Surgery Post-Discharge auto-sets Patient = `Harold` and Hospital = `UnityPoint Health Grinnell`.  
 Pack notes: [`demos/beyond-health/`](demos/beyond-health/).
 
