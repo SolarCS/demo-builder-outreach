@@ -1220,14 +1220,14 @@
         ]
     };
 
-    /* ---- PT Appointment Confirmation / No-Show Prevention (UnityPoint Grinnell) ---- */
+    /* ---- Appointment Reminder (UnityPoint Grinnell PT) ---- */
     const UNITYPOINT_PT_AR_TEMPLATE = {
         id: 'unitypoint-pt-appt-confirm',
-        name: 'PT Appointment Confirmation (No-Show Prevention)',
-        meta: '3 paths · Epic confirm + reschedule + 1-day reminder',
+        name: 'Appointment Reminder',
+        meta: '3 paths · confirmation + reschedule + 1-day reminder',
         journey: [
             {
-                day: 'Epic Confirm', offset: -5, title: 'Confirm writes back to Epic (SIU)', questions: 3,
+                day: 'Appointment Confirmation', offset: -5, title: 'Confirm appointment', questions: 3,
                 summary: 'Patient confirms. Cipher sends Confirm back to Epic over SIU; patient gets a confirmation ack and visit instructions.',
                 steps: [
                     { id: '0.0', messages: [
@@ -1247,7 +1247,7 @@
                 ]
             },
             {
-                day: 'Reschedule Help', offset: -5, title: 'Reschedule + transportation barrier', questions: 3,
+                day: 'Reschedule', offset: -5, title: 'Reschedule + transportation barrier', questions: 3,
                 summary: 'Patient needs to change the visit. Front desk gets a callback with the transportation note so the slot can be backfilled.',
                 steps: [
                     { id: '0.0', messages: [
