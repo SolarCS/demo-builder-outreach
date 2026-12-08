@@ -1233,9 +1233,9 @@
                     { id: '0.0', messages: [
                         "Hi {patient}, this is {hospital}. We're reaching out about your upcoming Physical Therapy appointment so we can help you keep it, or change it if you need to.",
                         "Before we continue, can you confirm who we are texting with? Are you the patient, a caregiver, or did we reach the wrong number?"
-                    ], choices: [{ text: "Yes this is {patient}", next: '1.0' }] },
+                    ], choices: [{ text: "This is the patient", next: '1.0' }] },
                     { id: '1.0', messages: [
-                        "Thank you, {patient}.",
+                        "Thank you.",
                         "You have a Physical Therapy appointment on Tuesday, March 10 at 10:00 AM at the {hospital} Therapy Clinic, 210 Fourth Avenue, Grinnell. Please plan to arrive 15 minutes early.",
                         "Will you be able to make this appointment, or do you need to reschedule or cancel?"
                     ], choices: [{ text: "Yes I can make it, please confirm my appointment", next: '2.0' }] },
@@ -1254,9 +1254,9 @@
                     { id: '0.0', messages: [
                         "Hi {patient}, this is {hospital}. We're reaching out about your upcoming Physical Therapy appointment so we can help you keep it, or change it if you need to.",
                         "Before we continue, can you confirm who we are texting with? Are you the patient, a caregiver, or did we reach the wrong number?"
-                    ], choices: [{ text: "Yes this is {patient}", next: '1.0' }] },
+                    ], choices: [{ text: "This is the patient", next: '1.0' }] },
                     { id: '1.0', messages: [
-                        "Thank you, {patient}.",
+                        "Thank you.",
                         "You have a Physical Therapy appointment on Tuesday, March 10 at 10:00 AM at the {hospital} Therapy Clinic, 210 Fourth Avenue, Grinnell. Please plan to arrive 15 minutes early.",
                         "Will you be able to make this appointment, or do you need to reschedule or cancel?"
                     ], choices: [{ text: "I need to reschedule. My daughter can't drive me that day.", next: '2.0' }] },
@@ -1300,9 +1300,10 @@
             { id: '0.0', messages: [
                 "Hi {patient}, this is {hospital}. We're checking in after your recent surgery to see how you are recovering at home. We have a few short questions. Thank you for choosing {hospital}.",
                 "Before we start, can you confirm who we are texting with? Are you the patient, a caregiver, or did we reach the wrong number?"
-            ], choices: [{ text: "Yes this is {patient}", next: '1.0' }] },
+            ], choices: [{ text: "This is the patient", next: '1.0' }] },
             { id: '1.0', messages: [
-                "Thank you, {patient}. Reply STOP anytime to opt out.",
+                "Thank you.",
+                "Reply STOP anytime to opt out.",
                 "How are you feeling now compared to when you left the hospital after surgery?"
             ], choices: [{ text: "Worse. The incision pain is sharper today and I feel more wiped out.", next: '2.0' }] },
             { id: '2.0', messages: [
