@@ -1297,12 +1297,11 @@
         name: 'Surgery Post-Discharge',
         steps: [
             { id: '0.0', messages: [
-                "Hi {patient}, this is {hospital}. We're checking in after your recent surgery to see how you are recovering at home. We have a few short questions. Thank you for choosing {hospital}.",
+                "Hi {patient}, this is {hospital}. We're checking in after your recent surgery to see how you are recovering at home. We have a few short questions. Thank you for choosing {hospital}. Reply STOP anytime to opt out.",
                 "Before we start, can you confirm who we are texting with? Are you the patient, a caregiver, or did we reach the wrong number?"
             ], choices: [{ text: "This is the patient", next: '1.0' }] },
             { id: '1.0', messages: [
-                "Thank you.",
-                "Reply STOP anytime to opt out.",
+                "Thank you. You can type 9 at anytime to go back and change your previous answer.",
                 "How are you feeling now compared to when you left the hospital after surgery?"
             ], choices: [{ text: "Worse. The incision pain is sharper today and I feel more wiped out.", next: '2.0' }] },
             { id: '2.0', messages: [
