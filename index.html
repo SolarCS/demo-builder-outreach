@@ -104,6 +104,13 @@
             border: 1px solid #e2e8f0; box-shadow: 0 8px 20px rgba(15,23,42,0.08);
         }
         body.sidebar-hidden #present-switcher.has-pills { display: flex; }
+        #present-switcher { transition: opacity 0.25s ease; }
+        #present-switcher.collapsed { opacity: 0; }
+        #present-switcher.collapsed:hover { opacity: 1; }
+        /* Invisible margin around the collapsed bar so it is easy to find with the cursor. */
+        #present-switcher.collapsed::before {
+            content: ''; position: absolute; inset: -18px -28px; border-radius: 999px; z-index: -1;
+        }
         .ps-pill {
             font-size: 12px; font-weight: 700; color: #64748b;
             padding: 6px 13px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
@@ -1638,6 +1645,7 @@
         activeId = id;
         activeTouch = 0;
         syncActiveTouchSteps();
+        document.getElementById('present-switcher')?.classList.remove('collapsed');
         if (BH_TEMPLATE_IDS.has(id)) {
             settings.patient = BH_DEMO_SETTINGS.patient;
             settings.hospital = BH_DEMO_SETTINGS.hospital;
@@ -1698,7 +1706,10 @@
             ps.type = 'button';
             ps.className = 'ps-pill' + (i === activeTouch ? ' active' : '');
             ps.textContent = touchDef.day;
-            ps.onclick = () => selectTouch(i);
+            ps.onclick = () => {
+                present.classList.add('collapsed');
+                selectTouch(i);
+            };
             present.appendChild(ps);
         });
         present.classList.add('has-pills');
