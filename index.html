@@ -1247,8 +1247,8 @@
                 ]
             },
             {
-                day: 'Reschedule', offset: -5, title: 'Reschedule + transportation barrier', questions: 3,
-                summary: 'Patient needs to change the visit. Front desk gets a callback with the transportation note so the slot can be backfilled.',
+                day: 'Reschedule', offset: -5, title: 'Reschedule + barriers to care', questions: 3,
+                summary: 'Patient can no longer make the visit. Front desk gets a callback with the barrier noted (transportation, schedule conflict, cost, or not feeling well).',
                 steps: [
                     { id: '0.0', messages: [
                         "Hi {patient}, this is {hospital}. We're reaching out about your upcoming Physical Therapy appointment so we can help you keep it, or change it if you need to.",
@@ -1261,10 +1261,10 @@
                     ], choices: [{ text: "I actually can no longer make it to the appointment", next: '2.0' }] },
                     { id: '2.0', messages: [
                         "Thank you for letting us know. Someone from our front desk will call you shortly to help find a better time.",
-                        "Is there anything that makes it hard for you to get to Physical Therapy, like transportation?"
-                    ], choices: [{ text: "Yes, getting a ride is hard. I depend on my daughter, and parking is tough for me.", next: '3.0' }] },
+                        "Could you tell us a little more about why you can't make it? For example, do you have a challenge with transportation, a conflict with work or caring for a family member, a concern about the cost of your visit, or are you not feeling well enough to come in?"
+                    ], choices: [{ text: "Transportation. My daughter usually drives me, but she has to work that day.", next: '3.0' }] },
                     { id: '3.0', messages: [
-                        "Thank you for sharing that. We'll note the transportation concern so our team can talk through options when they call you.",
+                        "Thank you for sharing that. We'll let our front desk know about the transportation challenge so they can talk through ride options with you when they call.",
                         "Once we get you a new appointment time, please arrive 15 minutes early and bring a current medication list if you have one.",
                         "Please note: if you are having a medical emergency, call 911 or go to the nearest emergency department. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day."
                     ], choices: [] }
