@@ -1258,11 +1258,11 @@
                         "Thank you.",
                         "You have a Physical Therapy appointment on Tuesday, March 10 at 10:00 AM at the {hospital} Therapy Clinic, 210 Fourth Avenue, Grinnell. Please plan to arrive 15 minutes early.",
                         "Will you be able to make this appointment, or do you need to reschedule or cancel?"
-                    ], choices: [{ text: "I need to reschedule. My daughter can't drive me that day.", next: '2.0' }] },
+                    ], choices: [{ text: "I actually can no longer make it to the appointment", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "Thank you for letting us know. Someone from our front desk will call you shortly to help find a better time. This helps us free that slot for another patient who can come in.",
-                        "Is transportation usually hard for getting to Physical Therapy, or was this just a one-time issue?"
-                    ], choices: [{ text: "Usually hard. I depend on my daughter for rides, and parking is tough for me.", next: '3.0' }] },
+                        "Thank you for letting us know. Someone from our front desk will call you shortly to help find a better time.",
+                        "Is there anything that makes it hard for you to get to Physical Therapy, like transportation?"
+                    ], choices: [{ text: "Yes, getting a ride is hard. I depend on my daughter, and parking is tough for me.", next: '3.0' }] },
                     { id: '3.0', messages: [
                         "Thank you for sharing that. We'll note the transportation concern so our team can talk through options when they call you.",
                         "Once we get you a new appointment time, please arrive 15 minutes early and bring a current medication list if you have one.",
