@@ -63,6 +63,7 @@ Dropdown templates (conversational AI / natural-language patient replies):
 - **Endoscopy Pre-Procedure Assessment** — GI clinic 5-question pre-visit screen (health history, sedation, medicines, bowel prep, help getting ready)
 - **Appointment Reminder** — UnityPoint Health Grinnell Physical Therapy pre-care with three demo paths: Appointment Confirmation (SIU-style confirmation ack), Reschedule (callback + transportation barriers), and 1 Day Out reminder with visit instructions
 - **Surgery Post-Discharge** — UnityPoint Health Grinnell surgery recovery check-in with feeling, instructions, meds, and follow-up escalations
+- **Annual Wellness Visit** — Medicare Annual Wellness Visit (AI) Outreach 1, following the path where the patient asks for a morning callback to schedule
 
 Those three auto-set Patient = `Maria` and Hospital = `Beyond Health` (change Hospital for other prospects).  
 COPD/CHF auto-set Patient = `Patti` and expose day pills to switch check-ins.  
@@ -73,6 +74,7 @@ Westminster LTC Post-Discharge auto-sets Patient = `Michael` and Hospital = `Wes
 Endoscopy Pre-Procedure Assessment auto-sets Patient = `Linda` and Hospital = `Summit Gastroenterology`.  
 Appointment Reminder auto-sets Patient = `Dorothy` and Hospital = `UnityPoint Health Grinnell` (day pills: Appointment Confirmation / Reschedule / 1 Day Out).  
 Surgery Post-Discharge auto-sets Patient = `Harold` and Hospital = `UnityPoint Health Grinnell`.  
+Annual Wellness Visit auto-sets Patient = `Kenny` and Hospital = `UnityPoint Health`.  
 Pack notes: [`demos/beyond-health/`](demos/beyond-health/).
 
 **Important:** when adding a new use case, **add** a new dropdown entry. Do not remove or overwrite existing programs.

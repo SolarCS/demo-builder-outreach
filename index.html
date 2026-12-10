@@ -1338,6 +1338,30 @@
         ]
     };
 
+    /* ---- Annual Wellness Visit (AI) Outreach 1, callback requested path ---- */
+    const AWV_TEMPLATE = {
+        id: 'unitypoint-awv',
+        name: 'Annual Wellness Visit',
+        steps: [
+            { id: '0.0', messages: [
+                "Hi, this is {hospital} with important information about your annual wellness visit. We can see that you have not scheduled your visit yet and we're reaching out today to reserve your spot for a Medicare Wellness visit.",
+                "Before we begin, can you confirm we are speaking with the patient, {patient}, or a caregiver of the patient?"
+            ], choices: [{ text: "This is the patient", next: '1.0' }] },
+            { id: '1.0', messages: [
+                "Okay thanks, then let's proceed.",
+                "The Medicare Wellness Visit is a yearly appointment covered by your Medicare benefits. It is a visit for you and your doctor, nurse, or nurse practitioner to review preventive screenings, vaccines, and overall health and safety. We would like to help you plan your visit today.",
+                "Would you like to speak with someone now to schedule your wellness visit or would you prefer us to call you back later to schedule your wellness visit? You can also let us know if you would prefer not to schedule an appointment at this time, or if you've already scheduled a wellness visit this year."
+            ], choices: [{ text: "Can you call me back later to schedule it?", next: '2.0' }] },
+            { id: '2.0', messages: [
+                "Would you prefer your call back to be in the morning or afternoon?"
+            ], choices: [{ text: "The morning works best for me", next: '3.0' }] },
+            { id: '3.0', messages: [
+                "Ok great, someone from our care team will call you back within 2 business days.",
+                "Having your yearly Medicare Wellness Visit is one of the best things you can do to stay healthy. Thank you for answering and have a great day. Goodbye."
+            ], choices: [] }
+        ]
+    };
+
     // Bundled library: add new demos alongside existing clinical programs; never wipe them.
     // Cedars numeric inpatient template intentionally retired (conversational TCM covers inpatient).
     const BUNDLED_TEMPLATES = [
@@ -1354,7 +1378,8 @@
         WESTMINSTER_LTC_TEMPLATE,
         ENDOSCOPY_PREASSESS_TEMPLATE,
         UNITYPOINT_PT_AR_TEMPLATE,
-        UNITYPOINT_SURGERY_PD_TEMPLATE
+        UNITYPOINT_SURGERY_PD_TEMPLATE,
+        AWV_TEMPLATE
     ];
 
     const RETIRED_TEMPLATE_IDS = new Set([
@@ -1381,7 +1406,8 @@
         [WESTMINSTER_LTC_TEMPLATE.id]: { patient: "Michael", hospital: "Westminster Senior Living Community" },
         [ENDOSCOPY_PREASSESS_TEMPLATE.id]: { patient: "Linda", hospital: "Summit Gastroenterology" },
         [UNITYPOINT_PT_AR_TEMPLATE.id]: { patient: "Dorothy", hospital: "UnityPoint Health Grinnell" },
-        [UNITYPOINT_SURGERY_PD_TEMPLATE.id]: { patient: "Harold", hospital: "UnityPoint Health Grinnell" }
+        [UNITYPOINT_SURGERY_PD_TEMPLATE.id]: { patient: "Harold", hospital: "UnityPoint Health Grinnell" },
+        [AWV_TEMPLATE.id]: { patient: "Kenny", hospital: "UnityPoint Health" }
     };
 
 
@@ -1406,7 +1432,7 @@
                 if (bundled.id === 'endoscopy-preassess') {
                     existing.steps = JSON.parse(JSON.stringify(bundled.steps));
                 }
-                if (bundled.id === 'unitypoint-pt-appt-confirm' || bundled.id === 'unitypoint-surgery-pd') {
+                if (bundled.id === 'unitypoint-pt-appt-confirm' || bundled.id === 'unitypoint-surgery-pd' || bundled.id === 'unitypoint-awv') {
                     existing.meta = bundled.meta;
                     if (bundled.journey) {
                         existing.journey = JSON.parse(JSON.stringify(bundled.journey));
