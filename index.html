@@ -1367,7 +1367,7 @@
     const MOLINA_CRC_TEMPLATE = {
         id: 'molina-crc-care-gap',
         name: 'Molina Cancer Screening Care Gap',
-        meta: '3 paths · at-home kit + Spanish scheduling help + kit reminder',
+        meta: '4 paths · at-home kit + scheduling help (English & Spanish) + kit reminder',
         journey: [
             {
                 day: 'At-Home Test Kit', offset: 0, title: 'Barrier captured, kit requested', questions: 4,
@@ -1394,6 +1394,29 @@
                     { id: '4.0', messages: [
                         "Thank you for telling us. We'll let our care team know, and someone will reach out to share resources that can help with food.",
                         "Watch your mailbox for your kit. If you have any questions about your screening, call Member Services at the number on the back of your member ID card. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day. Goodbye."
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'Scheduling Help (English)', offset: 0, title: 'Transportation barrier, callback', questions: 3,
+                summary: 'Member prefers a colonoscopy but has no ride. Plan team gets a morning callback request to schedule the visit and review transportation options.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan. Reply STOP to opt out. Para español, responda ESPAÑOL.",
+                        "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
+                    ], choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Thank you.",
+                        "Our records show you may be due for a colorectal cancer screening. Colorectal cancer is very treatable when it is found early, and your screening is covered at no cost to you.",
+                        "You can get screened with a simple test kit you do at home and mail back, or with a colonoscopy at a doctor's office. How do you feel about getting your screening done?"
+                    ], choices: [{ text: "My doctor told me to get the colonoscopy, but I don't have a way to get to the appointment", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Thank you for letting us know. Our care team can help you schedule your colonoscopy and go over the transportation options your plan offers.",
+                        "Would you prefer we call you in the morning or in the afternoon?"
+                    ], choices: [{ text: "In the morning, please", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Perfect. Someone from our care team will call you in the morning within the next 2 business days to help with your appointment and transportation.",
+                        "If you have any questions, call Member Services at the number on the back of your member ID card. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day. Goodbye."
                     ], choices: [] }
                 ]
             },
