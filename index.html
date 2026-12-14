@@ -1362,6 +1362,90 @@
         ]
     };
 
+    /* ---- Molina Healthcare: Colorectal Cancer Screening care gap (health plan, conversational AI SMS) ---- */
+    // SMS Live Transfer is voice-only in product today, so SMS paths end in a care team callback or kit request, never a transfer.
+    const MOLINA_CRC_TEMPLATE = {
+        id: 'molina-crc-care-gap',
+        name: 'Molina Cancer Screening Care Gap',
+        meta: '3 paths · at-home kit + Spanish scheduling help + kit reminder',
+        journey: [
+            {
+                day: 'At-Home Test Kit', offset: 0, title: 'Barrier captured, kit requested', questions: 4,
+                summary: 'Member answers in their own words. AI maps "the prep scares me" to a procedure-fear barrier, offers a free at-home test kit, and flags a food insecurity need. Plan team gets a kit request and an SDOH alert.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan. Reply STOP to opt out. Para español, responda ESPAÑOL.",
+                        "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
+                    ], choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Thank you.",
+                        "Our records show you may be due for a colorectal cancer screening. Colorectal cancer is very treatable when it is found early, and your screening is covered at no cost to you.",
+                        "You can get screened with a simple test kit you do at home and mail back, or with a colonoscopy at a doctor's office. How do you feel about getting your screening done?"
+                    ], choices: [{ text: "I know I should, but honestly the colonoscopy prep scares me and I don't want to do it", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Thank you for sharing that. A lot of people feel the same way.",
+                        "The at-home test kit needs no prep and no trip to the doctor. We can mail one to you for free, with easy instructions and a prepaid envelope to send it back.",
+                        "Would you like us to mail you a free at-home test kit?"
+                    ], choices: [{ text: "Yes, that sounds a lot easier. Please send it.", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Great, our team will mail your free test kit to the address we have on file. It should arrive in 5 to 7 business days.",
+                        "One last question. Is there anything that makes it hard to take care of your health right now, like getting a ride to appointments, paying for food or medicine, or anything else we can help with?"
+                    ], choices: [{ text: "Sometimes it's hard to afford groceries at the end of the month", next: '4.0' }] },
+                    { id: '4.0', messages: [
+                        "Thank you for telling us. We'll let our care team know, and someone will reach out to share resources that can help with food.",
+                        "Watch your mailbox for your kit. If you have any questions about your screening, call Member Services at the number on the back of your member ID card. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day. Goodbye."
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'Scheduling Help (Español)', offset: 0, title: 'Spanish, transportation barrier, callback', questions: 4,
+                summary: 'Dual-eligible member switches to Spanish by replying in their own words. Prefers a colonoscopy but has no ride. Plan team gets a morning callback request to schedule the visit and review transportation options.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan. Reply STOP to opt out. Para español, responda ESPAÑOL.",
+                        "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
+                    ], choices: [{ text: "Español por favor", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Gracias, continuaremos en español.",
+                        "Antes de continuar, ¿puede confirmar si estamos hablando con {patient}, o con un familiar o cuidador?"
+                    ], choices: [{ text: "Sí, soy yo", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Gracias.",
+                        "Nuestros registros indican que es posible que le toque hacerse un examen de detección de cáncer colorrectal. El cáncer colorrectal es muy tratable cuando se detecta a tiempo, y su examen está cubierto sin costo para usted.",
+                        "Puede hacerse el examen con un kit sencillo que usa en casa y envía por correo, o con una colonoscopía en el consultorio de un médico. ¿Qué piensa acerca de hacerse su examen?"
+                    ], choices: [{ text: "Mi doctor me dijo que me haga la colonoscopía, pero no tengo cómo llegar a la cita", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Gracias por decírnoslo. Nuestro equipo de atención puede ayudarle a programar su colonoscopía y revisar las opciones de transporte que ofrece su plan.",
+                        "¿Prefiere que le llamemos en la mañana o en la tarde?"
+                    ], choices: [{ text: "En la mañana, por favor", next: '4.0' }] },
+                    { id: '4.0', messages: [
+                        "Perfecto. Alguien de nuestro equipo de atención le llamará en la mañana dentro de los próximos 2 días hábiles para ayudarle con su cita y su transporte.",
+                        "Si tiene preguntas, llame a Servicios para Miembros al número que aparece en el reverso de su tarjeta de identificación de miembro. Responda HELP para obtener ayuda. Responda STOP para no recibir más mensajes.\n\nQue tenga un buen día. Adiós."
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'Kit Reminder', offset: 14, title: 'Day 14 follow-up, kit not returned yet', questions: 2,
+                summary: 'Kit mailed but not returned yet. Member says they are unsure how to do it and asks for help. Plan team gets a callback request to walk the member through the kit.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi {patient}, this is {hospital}. We mailed your free at-home colorectal screening kit about two weeks ago.",
+                        "Have you had a chance to do your kit and mail it back?"
+                    ], choices: [{ text: "Not yet, I wasn't sure how to do it", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "No problem, we're happy to help. The kit only takes a few minutes, and the instructions inside walk you through each step.",
+                        "Would you like someone from our care team to call and walk you through it?"
+                    ], choices: [{ text: "Yes, can someone call me in the afternoon?", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Of course. Someone from our care team will call you in the afternoon within 1 business day to walk you through your kit.",
+                        "Once you mail your kit back, your results will be shared with you and your doctor. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day. Goodbye."
+                    ], choices: [] }
+                ]
+            }
+        ]
+    };
+    MOLINA_CRC_TEMPLATE.steps = MOLINA_CRC_TEMPLATE.journey[0].steps;
+
     // Bundled library: add new demos alongside existing clinical programs; never wipe them.
     // Cedars numeric inpatient template intentionally retired (conversational TCM covers inpatient).
     const BUNDLED_TEMPLATES = [
@@ -1379,7 +1463,8 @@
         ENDOSCOPY_PREASSESS_TEMPLATE,
         UNITYPOINT_PT_AR_TEMPLATE,
         UNITYPOINT_SURGERY_PD_TEMPLATE,
-        AWV_TEMPLATE
+        AWV_TEMPLATE,
+        MOLINA_CRC_TEMPLATE
     ];
 
     const RETIRED_TEMPLATE_IDS = new Set([
@@ -1407,7 +1492,8 @@
         [ENDOSCOPY_PREASSESS_TEMPLATE.id]: { patient: "Linda", hospital: "Summit Gastroenterology" },
         [UNITYPOINT_PT_AR_TEMPLATE.id]: { patient: "Dorothy", hospital: "UnityPoint Health Grinnell" },
         [UNITYPOINT_SURGERY_PD_TEMPLATE.id]: { patient: "Harold", hospital: "UnityPoint Health Grinnell" },
-        [AWV_TEMPLATE.id]: { patient: "Kenny", hospital: "UnityPoint Health" }
+        [AWV_TEMPLATE.id]: { patient: "Kenny", hospital: "UnityPoint Health" },
+        [MOLINA_CRC_TEMPLATE.id]: { patient: "Maria", hospital: "Molina Healthcare" }
     };
 
 
@@ -1432,7 +1518,7 @@
                 if (bundled.id === 'endoscopy-preassess') {
                     existing.steps = JSON.parse(JSON.stringify(bundled.steps));
                 }
-                if (bundled.id === 'unitypoint-pt-appt-confirm' || bundled.id === 'unitypoint-surgery-pd' || bundled.id === 'unitypoint-awv') {
+                if (bundled.id === 'unitypoint-pt-appt-confirm' || bundled.id === 'unitypoint-surgery-pd' || bundled.id === 'unitypoint-awv' || bundled.id === 'molina-crc-care-gap') {
                     existing.meta = bundled.meta;
                     if (bundled.journey) {
                         existing.journey = JSON.parse(JSON.stringify(bundled.journey));

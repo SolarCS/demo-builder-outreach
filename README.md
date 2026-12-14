@@ -64,6 +64,7 @@ Dropdown templates (conversational AI / natural-language patient replies):
 - **Appointment Reminder** — UnityPoint Health Grinnell Physical Therapy pre-care with three demo paths: Appointment Confirmation (SIU-style confirmation ack), Reschedule (callback + transportation barriers), and 1 Day Out reminder with visit instructions
 - **Surgery Post-Discharge** — UnityPoint Health Grinnell surgery recovery check-in with feeling, instructions, meds, and follow-up escalations
 - **Annual Wellness Visit** — Medicare Annual Wellness Visit (AI) Outreach 1, following the path where the patient asks for a morning callback to schedule
+- **Molina Cancer Screening Care Gap** — health plan colorectal cancer screening care gap with conversational AI replies and three demo paths: At-Home Test Kit (procedure-fear barrier, free kit request, food insecurity flag), Scheduling Help (Español) (transportation barrier, morning callback), and Kit Reminder (Day 14, walk-through callback)
 
 Those three auto-set Patient = `Maria` and Hospital = `Beyond Health` (change Hospital for other prospects).  
 COPD/CHF auto-set Patient = `Patti` and expose day pills to switch check-ins.  
@@ -75,6 +76,7 @@ Endoscopy Pre-Procedure Assessment auto-sets Patient = `Linda` and Hospital = `S
 Appointment Reminder auto-sets Patient = `Dorothy` and Hospital = `UnityPoint Health Grinnell` (day pills: Appointment Confirmation / Reschedule / 1 Day Out).  
 Surgery Post-Discharge auto-sets Patient = `Harold` and Hospital = `UnityPoint Health Grinnell`.  
 Annual Wellness Visit auto-sets Patient = `Kenny` and Hospital = `UnityPoint Health`.  
+Molina Cancer Screening Care Gap auto-sets Patient = `Maria` and Hospital = `Molina Healthcare` (day pills: At-Home Test Kit / Scheduling Help (Español) / Kit Reminder).  
 Pack notes: [`demos/beyond-health/`](demos/beyond-health/).
 
 **Important:** when adding a new use case, **add** a new dropdown entry. Do not remove or overwrite existing programs.
