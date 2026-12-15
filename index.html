@@ -1376,7 +1376,7 @@
                     { id: '0.0', messages: [
                         "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan and are important to your overall health and wellbeing.",
                         "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
-                    ], choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
+                    ], choices: [{ text: "Yes, this is the member", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Thank you.",
                         "Our records show you may be due for a colorectal cancer screening. Colorectal cancer is very treatable when it is found early, and your screening is covered at no cost to you.",
@@ -1403,7 +1403,7 @@
                     { id: '1.0', messages: [
                         "Gracias, continuaremos en español.",
                         "Antes de continuar, ¿puede confirmar si estamos hablando con {patient}, o con un familiar o cuidador?"
-                    ], choices: [{ text: "Sí, soy la paciente", next: '2.0' }] },
+                    ], choices: [{ text: "Sí, soy la miembro", next: '2.0' }] },
                     { id: '2.0', messages: [
                         "Gracias.",
                         "Nuestros registros indican que es posible que le toque hacerse un examen de detección de cáncer colorrectal. El cáncer colorrectal es muy tratable cuando se detecta a tiempo, y su examen está cubierto sin costo para usted.",
@@ -1426,7 +1426,7 @@
                     { id: '0.0', messages: [
                         "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan and are important to your overall health and wellbeing.",
                         "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
-                    ], choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
+                    ], choices: [{ text: "Yes, this is the member", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Thank you.",
                         "Our records show you may be due for a colorectal cancer screening. Colorectal cancer is very treatable when it is found early, and your screening is covered at no cost to you.",
@@ -1473,7 +1473,7 @@
     // Bot responses match the Medication Adherence (Conversational) Outreach 1 script word for word; do not reword them.
     const MOLINA_MED_ADHERENCE_INTRO = [
         "Hi, this is {hospital}. We are reaching out today because we care about your health and recovery and have a few questions about the current medications you are taking.",
-        "Can you confirm we are speaking with the patient, {patient}, or are you a caregiver? You can also let me know if you'd like us to call you back or if we have the wrong number."
+        "Can you confirm we are speaking with the member, {patient}, or are you a caregiver? You can also let me know if you'd like us to call you back or if we have the wrong number."
     ];
     const MOLINA_MED_ADHERENCE_QUESTION = "We're contacting you today to check in on your Lisinopril medication. It looks like you may be overdue to refill the prescription and we wanted to understand if there is a barrier to getting that refilled?";
     const MOLINA_MED_ADHERENCE_ANYTHING_ELSE = [
@@ -1493,13 +1493,13 @@
                 day: 'Cost Barrier', offset: 0, title: 'Cost barrier, affordability callback', questions: 3,
                 summary: 'Member explains in their own words that the medication costs too much. AI maps the reply to a cost barrier. Plan team gets a Medication Adherence issue and a callback alert to review affordability options.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the member", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
                     ], choices: [{ text: "Honestly it's gotten too expensive, I can't afford it right now", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "Thank you for sharing that. We understand that there can be challenges to affording your medication, and we have ways that we can help our patients pay for or receive discounts on their medication. Someone from our care team will call you back shortly to review affordability options with you.",
+                        "Thank you for sharing that. We understand that there can be challenges to affording your medication, and we have ways that we can help our members pay for or receive discounts on their medication. Someone from our care team will call you back shortly to review affordability options with you.",
                         ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
                     ], choices: [{ text: MOLINA_MED_ADHERENCE_DOSING_REPLY, next: '3.0' }] },
                     { id: '3.0', messages: MOLINA_MED_ADHERENCE_DOSING_CLOSE, choices: [] }
@@ -1509,7 +1509,7 @@
                 day: 'Side Effects', offset: 0, title: 'Side effects, clinical callback', questions: 3,
                 summary: 'Member reports side effects in their own words. AI maps the reply to a side effect barrier. Plan team gets a Medication Adherence issue and a clinical callback alert.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the member", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
@@ -1525,7 +1525,7 @@
                 day: 'Forgot to Refill', offset: 0, title: 'Member forgot, refill help callback', questions: 3,
                 summary: 'Member says they forgot to refill. AI maps the reply to a forgot barrier. Plan team gets a Medication Adherence issue and a callback alert to help the member refill.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the member", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
@@ -1541,13 +1541,13 @@
                 day: 'Extra Supply', offset: 0, title: 'Member has extra supply, refill reminder', questions: 3,
                 summary: 'Member still has medication on hand and does not need a refill yet. AI maps the reply to an excess supply response and reminds the member to refill when supply runs low. Plan team gets a Medication Adherence issue for follow-up.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the member", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
                     ], choices: [{ text: "I still have a good amount left, I don't need a refill yet", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "Thank you for letting us know. We understand that you do not currently need a refill, however we would like to remind you that once as your medication supply becomes low it is important to submit a refill request and to obtain a refill.  If need assistance with this, please log into your patient portal or call us at 404-473-7461.",
+                        "Thank you for letting us know. We understand that you do not currently need a refill, however we would like to remind you that once as your medication supply becomes low it is important to submit a refill request and to obtain a refill.  If need assistance with this, please log into your member portal or call us at 404-473-7461.",
                         ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
                     ], choices: [{ text: MOLINA_MED_ADHERENCE_DOSING_REPLY, next: '3.0' }] },
                     { id: '3.0', messages: MOLINA_MED_ADHERENCE_DOSING_CLOSE, choices: [] }
