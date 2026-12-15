@@ -1479,20 +1479,21 @@
     const MOLINA_MED_ADHERENCE_ANYTHING_ELSE = [
         "Is there anything else that you need assistance with or any other question that you have as it pertains to any of your prescribed medications?"
     ];
-    const MOLINA_MED_ADHERENCE_NO_CLOSE = [
-        "Okay, perfect thank you for letting us know.",
+    const MOLINA_MED_ADHERENCE_DOSING_REPLY = "Yes, I still don't understand how often I am supposed to take it";
+    const MOLINA_MED_ADHERENCE_DOSING_CLOSE = [
+        "Okay, so as I understand it, you have a question about how often to take your lisinopril medication. We will have someone from our clinical team call you back shortly to discuss this with you.",
         "Please note, if you have an urgent medical problem or concern, please contact your doctor's office or go to the nearest emergency department. Thank you for participating in this call. Have a nice day, goodbye!"
     ];
     const MOLINA_MED_ADHERENCE_TEMPLATE = {
         id: 'molina-med-adherence',
         name: 'Molina Medication Adherence',
-        meta: '4 paths · cost barrier + side effects (caregiver) + forgot to refill + extra supply',
+        meta: '4 paths · cost barrier + side effects + forgot to refill + extra supply',
         journey: [
             {
                 day: 'Cost Barrier', offset: 0, title: 'Cost barrier, affordability callback', questions: 3,
                 summary: 'Member explains in their own words that the medication costs too much. AI maps the reply to a cost barrier. Plan team gets a Medication Adherence issue and a callback alert to review affordability options.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
@@ -1500,35 +1501,31 @@
                     { id: '2.0', messages: [
                         "Thank you for sharing that. We understand that there can be challenges to affording your medication, and we have ways that we can help our patients pay for or receive discounts on their medication. Someone from our care team will call you back shortly to review affordability options with you.",
                         ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
-                    ], choices: [{ text: "No, that's all", next: '3.0' }] },
-                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_NO_CLOSE, choices: [] }
+                    ], choices: [{ text: MOLINA_MED_ADHERENCE_DOSING_REPLY, next: '3.0' }] },
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_DOSING_CLOSE, choices: [] }
                 ]
             },
             {
-                day: 'Side Effects (Caregiver)', offset: 0, title: 'Caregiver reports side effects, clinical callback', questions: 3,
-                summary: 'A caregiver answers for the member and reports side effects, then asks how often the medication should be taken. Plan team gets a Medication Adherence issue and a clinical callback alert covering both.',
+                day: 'Side Effects', offset: 0, title: 'Side effects, clinical callback', questions: 3,
+                summary: 'Member reports side effects in their own words. AI maps the reply to a side effect barrier. Plan team gets a Medication Adherence issue and a clinical callback alert.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "I'm the caregiver, I help with the medications", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
                     { id: '1.0', messages: [
-                        "Ok, thanks. Please complete this call for the patient.",
-                        "We only have two short questions to ask you today.",
+                        "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
-                    ], choices: [{ text: "It was making them dizzy so they stopped taking it", next: '2.0' }] },
+                    ], choices: [{ text: "It was making me dizzy so I stopped taking it", next: '2.0' }] },
                     { id: '2.0', messages: [
                         "We are sorry to hear that you have been having negative side effects. We will route this to our clinical team and have someone from the care team call you back to discuss this.",
                         ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
-                    ], choices: [{ text: "Yes, how often are they supposed to take it?", next: '3.0' }] },
-                    { id: '3.0', messages: [
-                        "Okay, so as I understand it, you have a question about how often to take your lisinopril medication. We will have someone from our clinical team call you back shortly to discuss this with you.",
-                        MOLINA_MED_ADHERENCE_NO_CLOSE[1]
-                    ], choices: [] }
+                    ], choices: [{ text: MOLINA_MED_ADHERENCE_DOSING_REPLY, next: '3.0' }] },
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_DOSING_CLOSE, choices: [] }
                 ]
             },
             {
                 day: 'Forgot to Refill', offset: 0, title: 'Member forgot, refill help callback', questions: 3,
                 summary: 'Member says they forgot to refill. AI maps the reply to a forgot barrier. Plan team gets a Medication Adherence issue and a callback alert to help the member refill.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
@@ -1536,15 +1533,15 @@
                     { id: '2.0', messages: [
                         "We understand that you forgot to refill your medication. As part of your health and recovery, it is important that you refill your prescription. Someone from our care team will call you back to assist you in refilling your medication.",
                         ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
-                    ], choices: [{ text: "No, that's it. Thank you", next: '3.0' }] },
-                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_NO_CLOSE, choices: [] }
+                    ], choices: [{ text: MOLINA_MED_ADHERENCE_DOSING_REPLY, next: '3.0' }] },
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_DOSING_CLOSE, choices: [] }
                 ]
             },
             {
                 day: 'Extra Supply', offset: 0, title: 'Member has extra supply, refill reminder', questions: 3,
                 summary: 'Member still has medication on hand and does not need a refill yet. AI maps the reply to an excess supply response and reminds the member to refill when supply runs low. Plan team gets a Medication Adherence issue for follow-up.',
                 steps: [
-                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is the patient", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
                         MOLINA_MED_ADHERENCE_QUESTION
@@ -1552,8 +1549,8 @@
                     { id: '2.0', messages: [
                         "Thank you for letting us know. We understand that you do not currently need a refill, however we would like to remind you that once as your medication supply becomes low it is important to submit a refill request and to obtain a refill.  If need assistance with this, please log into your patient portal or call us at 404-473-7461.",
                         ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
-                    ], choices: [{ text: "No, I'm good", next: '3.0' }] },
-                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_NO_CLOSE, choices: [] }
+                    ], choices: [{ text: MOLINA_MED_ADHERENCE_DOSING_REPLY, next: '3.0' }] },
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_DOSING_CLOSE, choices: [] }
                 ]
             }
         ]

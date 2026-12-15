@@ -65,7 +65,7 @@ Dropdown templates (conversational AI / natural-language patient replies):
 - **Surgery Post-Discharge** — UnityPoint Health Grinnell surgery recovery check-in with feeling, instructions, meds, and follow-up escalations
 - **Annual Wellness Visit** — Medicare Annual Wellness Visit (AI) Outreach 1, following the path where the patient asks for a morning callback to schedule
 - **Molina Cancer Screening Care Gap** — health plan colorectal cancer screening care gap with conversational AI replies and four demo paths: At-Home Test Kit (procedure-fear barrier, free kit request, food insecurity flag), Scheduling Help in English and Español (transportation barrier, morning callback), and Kit Reminder (Day 14, walk-through callback)
-- **Molina Medication Adherence** — health plan Lisinopril refill check-in with conversational AI replies that capture the refill barrier, adapted from Medication Adherence (Conversational) Outreach 1: Cost Barrier (affordability callback), Side Effects (caregiver answers, clinical callback), Forgot to Refill (refill help callback), and Extra Supply (refill reminder)
+- **Molina Medication Adherence** — health plan Lisinopril refill check-in with conversational AI replies that capture the refill barrier, adapted from Medication Adherence (Conversational) Outreach 1: Cost Barrier (affordability callback), Side Effects (clinical callback), Forgot to Refill (refill help callback), and Extra Supply (refill reminder)
 
 Those three auto-set Patient = `Maria` and Hospital = `Beyond Health` (change Hospital for other prospects).  
 COPD/CHF auto-set Patient = `Patti` and expose day pills to switch check-ins.  
@@ -78,7 +78,7 @@ Appointment Reminder auto-sets Patient = `Dorothy` and Hospital = `UnityPoint He
 Surgery Post-Discharge auto-sets Patient = `Harold` and Hospital = `UnityPoint Health Grinnell`.  
 Annual Wellness Visit auto-sets Patient = `Kenny` and Hospital = `UnityPoint Health`.  
 Molina Cancer Screening Care Gap auto-sets Patient = `Maria` and Hospital = `Molina Healthcare` (day pills: At-Home Test Kit / Scheduling Help (English) / Scheduling Help (Español) / Kit Reminder).  
-Molina Medication Adherence auto-sets Patient = `Kenny` and Hospital = `Molina Healthcare` (day pills: Cost Barrier / Side Effects (Caregiver) / Forgot to Refill / Extra Supply).  
+Molina Medication Adherence auto-sets Patient = `Kenny` and Hospital = `Molina Healthcare` (day pills: Cost Barrier / Side Effects / Forgot to Refill / Extra Supply).  
 Pack notes: [`demos/beyond-health/`](demos/beyond-health/).
 
 **Important:** when adding a new use case, **add** a new dropdown entry. Do not remove or overwrite existing programs.
