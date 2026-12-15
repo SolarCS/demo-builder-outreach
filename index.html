@@ -1469,13 +1469,21 @@
     };
     MOLINA_CRC_TEMPLATE.steps = MOLINA_CRC_TEMPLATE.journey[0].steps;
 
-    /* ---- Molina Healthcare: Medication Adherence (conversational AI SMS), adapted from Medication Adherence (Conversational) Outreach 1 ---- */
+    /* ---- Molina Healthcare: Medication Adherence (conversational AI SMS) ---- */
+    // Bot responses match the Medication Adherence (Conversational) Outreach 1 script word for word; do not reword them.
     const MOLINA_MED_ADHERENCE_INTRO = [
-        "Hi, this is {hospital}. We're reaching out because we care about your health and have a few questions about the medications you are taking. Reply STOP to opt out. Para español, responda ESPAÑOL.",
-        "Can you confirm we are speaking with the patient, {patient}, or are you a caregiver? You can also let us know if you'd like us to text you later or if we have the wrong number."
+        "Hi, this is {hospital}. We are calling today because we care about your health and recovery and have a few questions about the current medications you are taking.",
+        "Can you confirm we are speaking with the patient, {patient}, or are you a caregiver? You can also let me know if you'd like us to call you back or if we have the wrong number."
     ];
-    const MOLINA_MED_ADHERENCE_ANYTHING_ELSE = "We have just one more question for you. Is there anything else you need help with, or any other questions you have about any of your prescribed medications?";
-    const MOLINA_MED_ADHERENCE_DISCLAIMER = "Please note, if you have an urgent medical problem or concern, contact your doctor's office or go to the nearest emergency department. Reply HELP for help. Reply STOP to unsubscribe.\n\nThank you for your time. Have a nice day, goodbye!";
+    const MOLINA_MED_ADHERENCE_QUESTION = "We're contacting you today to check in on your Lisinopril medication. It looks like you may be overdue to refill the prescription and we wanted to understand if there is a barrier to getting that refilled?";
+    const MOLINA_MED_ADHERENCE_ANYTHING_ELSE = [
+        "We just have just one more question for you.",
+        "Is there anything else that you need assistance with or any other question that you have as it pertains to any of your prescribed medications?"
+    ];
+    const MOLINA_MED_ADHERENCE_NO_CLOSE = [
+        "Okay, perfect thank you for letting us know.",
+        "Please note, if you have an urgent medical problem or concern, please contact your doctor's office or go to the nearest emergency department. Thank you for participating in this call. Have a nice day, goodbye!"
+    ];
     const MOLINA_MED_ADHERENCE_TEMPLATE = {
         id: 'molina-med-adherence',
         name: 'Molina Medication Adherence',
@@ -1488,16 +1496,13 @@
                     { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
-                        "We're contacting you today to check in on your Lisinopril medication. It looks like you may be overdue to refill the prescription and we wanted to understand if there is a barrier to getting that refilled?"
+                        MOLINA_MED_ADHERENCE_QUESTION
                     ], choices: [{ text: "Honestly it's gotten too expensive, I can't afford it right now", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "Thank you for sharing that. We understand it can be hard to afford your medication, and there are ways we can help you pay for it or lower your cost. Someone from our care team will call you shortly to review affordability options with you.",
-                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                        "Thank you for sharing that. We understand that there can be challenges to affording your medication, and we have ways that we can help our patients pay for or receive discounts on their medication. Someone from our care team will call you back shortly to review affordability options with you.",
+                        ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
                     ], choices: [{ text: "No, that's all", next: '3.0' }] },
-                    { id: '3.0', messages: [
-                        "Okay, perfect. Thank you for letting us know.",
-                        MOLINA_MED_ADHERENCE_DISCLAIMER
-                    ], choices: [] }
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_NO_CLOSE, choices: [] }
                 ]
             },
             {
@@ -1506,16 +1511,17 @@
                 steps: [
                     { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "I'm the caregiver, I help with the medications", next: '1.0' }] },
                     { id: '1.0', messages: [
-                        "Ok, thanks. Please complete these questions for {patient}. We only have two short questions to ask you today.",
-                        "We're contacting you today to check in on {patient}'s Lisinopril medication. It looks like {patient} may be overdue to refill the prescription and we wanted to understand if there is a barrier to getting that refilled?"
+                        "Ok, thanks. Please complete this call for the patient.",
+                        "We only have two short questions to ask you today.",
+                        MOLINA_MED_ADHERENCE_QUESTION
                     ], choices: [{ text: "It was making them dizzy so they stopped taking it", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "We're sorry to hear about the side effects. We'll send this to our clinical team, and someone from our care team will call you back to talk about it.",
-                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                        "We are sorry to hear that you have been having negative side effects. We will route this to our clinical team and have someone from the care team call you back to discuss this.",
+                        ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
                     ], choices: [{ text: "Yes, how often are they supposed to take it?", next: '3.0' }] },
                     { id: '3.0', messages: [
-                        "Okay, so as we understand it, you have a question about how often to take the Lisinopril. Someone from our clinical team will call you back shortly to go over this with you.",
-                        MOLINA_MED_ADHERENCE_DISCLAIMER
+                        "Okay, so as I understand it, you have a question about how often to take your lisinopril medication. We will have someone from our clinical team call you back shortly to discuss this with you.",
+                        MOLINA_MED_ADHERENCE_NO_CLOSE[1]
                     ], choices: [] }
                 ]
             },
@@ -1526,16 +1532,13 @@
                     { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
-                        "We're contacting you today to check in on your Lisinopril medication. It looks like you may be overdue to refill the prescription and we wanted to understand if there is a barrier to getting that refilled?"
+                        MOLINA_MED_ADHERENCE_QUESTION
                     ], choices: [{ text: "No, I just keep forgetting to call it in", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "We understand. Refilling your prescription on time is an important part of staying healthy. Someone from our care team will call you back to help you refill your medication.",
-                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                        "We understand that you forgot to refill your medication. As part of your health and recovery, it is important that you refill your prescription. Someone from our care team will call you back to assist you in refilling your medication.",
+                        ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
                     ], choices: [{ text: "No, that's it. Thank you", next: '3.0' }] },
-                    { id: '3.0', messages: [
-                        "Okay, perfect. Thank you for letting us know.",
-                        MOLINA_MED_ADHERENCE_DISCLAIMER
-                    ], choices: [] }
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_NO_CLOSE, choices: [] }
                 ]
             },
             {
@@ -1545,16 +1548,13 @@
                     { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
                     { id: '1.0', messages: [
                         "Okay great. We only have two short questions to ask you today.",
-                        "We're contacting you today to check in on your Lisinopril medication. It looks like you may be overdue to refill the prescription and we wanted to understand if there is a barrier to getting that refilled?"
+                        MOLINA_MED_ADHERENCE_QUESTION
                     ], choices: [{ text: "I still have a good amount left, I don't need a refill yet", next: '2.0' }] },
                     { id: '2.0', messages: [
-                        "Thank you for letting us know. Since you don't need a refill right now, just a reminder to request a refill from your pharmacy when your supply gets low. If you need help, call Member Services at the number on the back of your member ID card.",
-                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                        "Thank you for letting us know. We understand that you do not currently need a refill, however we would like to remind you that once as your medication supply becomes low it is important to submit a refill request and to obtain a refill.  If need assistance with this, please log into your patient portal or call us at 404-473-7461.",
+                        ...MOLINA_MED_ADHERENCE_ANYTHING_ELSE
                     ], choices: [{ text: "No, I'm good", next: '3.0' }] },
-                    { id: '3.0', messages: [
-                        "Okay, perfect. Thank you for letting us know.",
-                        MOLINA_MED_ADHERENCE_DISCLAIMER
-                    ], choices: [] }
+                    { id: '3.0', messages: MOLINA_MED_ADHERENCE_NO_CLOSE, choices: [] }
                 ]
             }
         ]
