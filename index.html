@@ -1469,6 +1469,98 @@
     };
     MOLINA_CRC_TEMPLATE.steps = MOLINA_CRC_TEMPLATE.journey[0].steps;
 
+    /* ---- Molina Healthcare: Medication Adherence (conversational AI SMS), adapted from Medication Adherence (Conversational) Outreach 1 ---- */
+    const MOLINA_MED_ADHERENCE_INTRO = [
+        "Hi, this is Rosie, the digital medication adherence assistant at {hospital}. We're reaching out because we care about your health and have a few questions about the medications you are taking. Reply STOP to opt out. Para español, responda ESPAÑOL.",
+        "Are we texting with {patient}, or are you a caregiver? You can also let us know if you'd like us to text you later or if we have the wrong number."
+    ];
+    const MOLINA_MED_ADHERENCE_ANYTHING_ELSE = "We have just one more question for you. Is there anything else you need help with, or any other questions you have about any of your prescribed medications?";
+    const MOLINA_MED_ADHERENCE_DISCLAIMER = "Please note, if you have an urgent medical problem or concern, contact your doctor's office or go to the nearest emergency department. Reply HELP for help. Reply STOP to unsubscribe.\n\nThank you for your time. Have a nice day, goodbye!";
+    const MOLINA_MED_ADHERENCE_TEMPLATE = {
+        id: 'molina-med-adherence',
+        name: 'Molina Medication Adherence',
+        meta: '4 paths · cost barrier + side effects (caregiver) + forgot to refill + extra supply',
+        journey: [
+            {
+                day: 'Cost Barrier', offset: 0, title: 'Cost barrier, affordability callback', questions: 3,
+                summary: 'Member explains in their own words that the medication costs too much. AI maps the reply to a cost barrier. Plan team gets a Medication Adherence issue and a callback alert to review affordability options.',
+                steps: [
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Okay, perfect. This will only take 2 questions.",
+                        "We're checking in on your Lisinopril. It looks like you may be overdue to refill your prescription. Is anything getting in the way of getting it refilled?"
+                    ], choices: [{ text: "Honestly it's gotten too expensive, I can't afford it right now", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Thank you for sharing that. We understand it can be hard to afford your medication, and there are ways we can help you pay for it or lower your cost. Someone from our care team will call you shortly to review affordability options with you.",
+                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                    ], choices: [{ text: "No, that's all", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Okay, perfect. Thank you for letting us know.",
+                        MOLINA_MED_ADHERENCE_DISCLAIMER
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'Side Effects (Caregiver)', offset: 0, title: 'Caregiver reports side effects, clinical callback', questions: 3,
+                summary: 'A caregiver answers for the member and reports side effects, then asks how often the medication should be taken. Plan team gets a Medication Adherence issue and a clinical callback alert covering both.',
+                steps: [
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "I'm the caregiver, I help with the medications", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Ok, thanks. Please complete these questions for {patient}. This will only take 2 questions.",
+                        "We're checking in on {patient}'s Lisinopril. It looks like the prescription may be overdue for a refill. Is anything getting in the way of getting it refilled?"
+                    ], choices: [{ text: "It was making them dizzy so they stopped taking it", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "We're sorry to hear about the side effects. We'll send this to our clinical team, and someone from our care team will call you back to talk about it.",
+                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                    ], choices: [{ text: "Yes, how often are they supposed to take it?", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Okay, so as we understand it, you have a question about how often to take the Lisinopril. Someone from our clinical team will call you back shortly to go over this with you.",
+                        MOLINA_MED_ADHERENCE_DISCLAIMER
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'Forgot to Refill', offset: 0, title: 'Member forgot, refill help callback', questions: 3,
+                summary: 'Member says they forgot to refill. AI maps the reply to a forgot barrier. Plan team gets a Medication Adherence issue and a callback alert to help the member refill.',
+                steps: [
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Okay, perfect. This will only take 2 questions.",
+                        "We're checking in on your Lisinopril. It looks like you may be overdue to refill your prescription. Is anything getting in the way of getting it refilled?"
+                    ], choices: [{ text: "No, I just keep forgetting to call it in", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "We understand. Refilling your prescription on time is an important part of staying healthy. Someone from our care team will call you back to help you refill your medication.",
+                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                    ], choices: [{ text: "No, that's it. Thank you", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Okay, perfect. Thank you for letting us know.",
+                        MOLINA_MED_ADHERENCE_DISCLAIMER
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'Extra Supply', offset: 0, title: 'Member has extra supply, refill reminder', questions: 3,
+                summary: 'Member still has medication on hand and does not need a refill yet. AI maps the reply to an excess supply response and reminds the member to refill when supply runs low. Plan team gets a Medication Adherence issue for follow-up.',
+                steps: [
+                    { id: '0.0', messages: MOLINA_MED_ADHERENCE_INTRO, choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Okay, perfect. This will only take 2 questions.",
+                        "We're checking in on your Lisinopril. It looks like you may be overdue to refill your prescription. Is anything getting in the way of getting it refilled?"
+                    ], choices: [{ text: "I still have a good amount left, I don't need a refill yet", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Thank you for letting us know. Since you don't need a refill right now, just a reminder to request a refill from your pharmacy when your supply gets low. If you need help, call Member Services at the number on the back of your member ID card.",
+                        MOLINA_MED_ADHERENCE_ANYTHING_ELSE
+                    ], choices: [{ text: "No, I'm good", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Okay, perfect. Thank you for letting us know.",
+                        MOLINA_MED_ADHERENCE_DISCLAIMER
+                    ], choices: [] }
+                ]
+            }
+        ]
+    };
+    MOLINA_MED_ADHERENCE_TEMPLATE.steps = MOLINA_MED_ADHERENCE_TEMPLATE.journey[0].steps;
+
     // Bundled library: add new demos alongside existing clinical programs; never wipe them.
     // Cedars numeric inpatient template intentionally retired (conversational TCM covers inpatient).
     const BUNDLED_TEMPLATES = [
@@ -1487,7 +1579,8 @@
         UNITYPOINT_PT_AR_TEMPLATE,
         UNITYPOINT_SURGERY_PD_TEMPLATE,
         AWV_TEMPLATE,
-        MOLINA_CRC_TEMPLATE
+        MOLINA_CRC_TEMPLATE,
+        MOLINA_MED_ADHERENCE_TEMPLATE
     ];
 
     const RETIRED_TEMPLATE_IDS = new Set([
@@ -1516,7 +1609,8 @@
         [UNITYPOINT_PT_AR_TEMPLATE.id]: { patient: "Dorothy", hospital: "UnityPoint Health Grinnell" },
         [UNITYPOINT_SURGERY_PD_TEMPLATE.id]: { patient: "Harold", hospital: "UnityPoint Health Grinnell" },
         [AWV_TEMPLATE.id]: { patient: "Kenny", hospital: "UnityPoint Health" },
-        [MOLINA_CRC_TEMPLATE.id]: { patient: "Maria", hospital: "Molina Healthcare" }
+        [MOLINA_CRC_TEMPLATE.id]: { patient: "Maria", hospital: "Molina Healthcare" },
+        [MOLINA_MED_ADHERENCE_TEMPLATE.id]: { patient: "Kenny", hospital: "Molina Healthcare" }
     };
 
 
@@ -1541,7 +1635,7 @@
                 if (bundled.id === 'endoscopy-preassess') {
                     existing.steps = JSON.parse(JSON.stringify(bundled.steps));
                 }
-                if (bundled.id === 'unitypoint-pt-appt-confirm' || bundled.id === 'unitypoint-surgery-pd' || bundled.id === 'unitypoint-awv' || bundled.id === 'molina-crc-care-gap') {
+                if (bundled.id === 'unitypoint-pt-appt-confirm' || bundled.id === 'unitypoint-surgery-pd' || bundled.id === 'unitypoint-awv' || bundled.id === 'molina-crc-care-gap' || bundled.id === 'molina-med-adherence') {
                     existing.meta = bundled.meta;
                     if (bundled.journey) {
                         existing.journey = JSON.parse(JSON.stringify(bundled.journey));
