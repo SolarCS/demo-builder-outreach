@@ -64,7 +64,7 @@ Dropdown templates (conversational AI / natural-language patient replies):
 - **Appointment Reminder** — UnityPoint Health Grinnell Physical Therapy pre-care with three demo paths: Appointment Confirmation (SIU-style confirmation ack), Reschedule (callback + transportation barriers), and 1 Day Out reminder with visit instructions
 - **Surgery Post-Discharge** — UnityPoint Health Grinnell surgery recovery check-in with feeling, instructions, meds, and follow-up escalations
 - **Annual Wellness Visit** — Medicare Annual Wellness Visit (AI) Outreach 1, following the path where the patient asks for a morning callback to schedule
-- **Molina Cancer Screening Care Gap** — health plan colorectal cancer screening care gap with conversational AI replies and four demo paths: At-Home Test Kit (procedure-fear barrier, free kit request, food insecurity flag), Scheduling Help in English and Español (transportation barrier, morning callback), and Kit Reminder (Day 14, walk-through callback)
+- **Molina Cancer Screening Care Gap** — health plan colorectal cancer screening care gap with conversational AI replies and four demo paths: Scheduling Help in English and Español (transportation barrier, morning callback), At-Home Test Kit (procedure-fear barrier, free kit request, food insecurity flag), and Kit Reminder (Day 14, walk-through callback)
 - **Molina Medication Adherence** — health plan Lisinopril refill check-in with conversational AI replies that capture the refill barrier, adapted from Medication Adherence (Conversational) Outreach 1: Cost Barrier (affordability callback), Side Effects (clinical callback), Forgot to Refill (refill help callback), and Extra Supply (refill reminder)
 
 Those three auto-set Patient = `Maria` and Hospital = `Beyond Health` (change Hospital for other prospects).  
@@ -77,7 +77,7 @@ Endoscopy Pre-Procedure Assessment auto-sets Patient = `Linda` and Hospital = `S
 Appointment Reminder auto-sets Patient = `Dorothy` and Hospital = `UnityPoint Health Grinnell` (day pills: Appointment Confirmation / Reschedule / 1 Day Out).  
 Surgery Post-Discharge auto-sets Patient = `Harold` and Hospital = `UnityPoint Health Grinnell`.  
 Annual Wellness Visit auto-sets Patient = `Kenny` and Hospital = `UnityPoint Health`.  
-Molina Cancer Screening Care Gap auto-sets Patient = `Maria` and Hospital = `Molina Healthcare` (day pills: At-Home Test Kit / Scheduling Help (English) / Scheduling Help (Español) / Kit Reminder).  
+Molina Cancer Screening Care Gap auto-sets Patient = `Maria` and Hospital = `Molina Healthcare` (day pills: Scheduling Help (English) / Scheduling Help (Español) / At-Home Test Kit / Kit Reminder).  
 Molina Medication Adherence auto-sets Patient = `Kenny` and Hospital = `Molina Healthcare` (day pills: Cost Barrier / Side Effects / Forgot to Refill / Extra Supply).  
 Pack notes: [`demos/beyond-health/`](demos/beyond-health/).
 

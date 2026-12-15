@@ -1367,36 +1367,8 @@
     const MOLINA_CRC_TEMPLATE = {
         id: 'molina-crc-care-gap',
         name: 'Molina Cancer Screening Care Gap',
-        meta: '4 paths · at-home kit + scheduling help (English & Spanish) + kit reminder',
+        meta: '4 paths · scheduling help (English & Spanish) + at-home kit + kit reminder',
         journey: [
-            {
-                day: 'At-Home Test Kit', offset: 0, title: 'Barrier captured, kit requested', questions: 4,
-                summary: 'Member answers in their own words. AI maps "the prep scares me" to a procedure-fear barrier, offers a free at-home test kit, and flags a food insecurity need. Plan team gets a kit request and an SDOH alert.',
-                steps: [
-                    { id: '0.0', messages: [
-                        "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan. Reply STOP to opt out. Para español, responda ESPAÑOL.",
-                        "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
-                    ], choices: [{ text: "Yes, this is me", next: '1.0' }] },
-                    { id: '1.0', messages: [
-                        "Thank you.",
-                        "Our records show you may be due for a colorectal cancer screening. Colorectal cancer is very treatable when it is found early, and your screening is covered at no cost to you.",
-                        "You can get screened with a simple test kit you do at home and mail back, or with a colonoscopy at a doctor's office. How do you feel about getting your screening done?"
-                    ], choices: [{ text: "I know I should, but honestly the colonoscopy prep scares me and I don't want to do it", next: '2.0' }] },
-                    { id: '2.0', messages: [
-                        "Thank you for sharing that. A lot of people feel the same way.",
-                        "The at-home test kit needs no prep and no trip to the doctor. We can mail one to you for free, with easy instructions and a prepaid envelope to send it back.",
-                        "Would you like us to mail you a free at-home test kit?"
-                    ], choices: [{ text: "Yes, that sounds a lot easier. Please send it.", next: '3.0' }] },
-                    { id: '3.0', messages: [
-                        "Great, our team will mail your free test kit to the address we have on file. It should arrive in 5 to 7 business days.",
-                        "One last question. Is there anything that makes it hard to take care of your health right now, like getting a ride to appointments, paying for food or medicine, or anything else we can help with?"
-                    ], choices: [{ text: "Sometimes it's hard to afford groceries at the end of the month", next: '4.0' }] },
-                    { id: '4.0', messages: [
-                        "Thank you for telling us. We'll let our care team know, and someone will reach out to share resources that can help with food.",
-                        "Watch your mailbox for your kit. If you have any questions about your screening, call Member Services at the number on the back of your member ID card. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day. Goodbye."
-                    ], choices: [] }
-                ]
-            },
             {
                 day: 'Scheduling Help (English)', offset: 0, title: 'Transportation barrier, callback', questions: 3,
                 summary: 'Member prefers a colonoscopy but has no ride. Plan team gets a morning callback request to schedule the visit and review transportation options.',
@@ -1444,6 +1416,34 @@
                     { id: '4.0', messages: [
                         "Perfecto. Alguien de nuestro equipo de atención le llamará en la mañana dentro de los próximos 2 días hábiles para ayudarle con su cita y su transporte.",
                         "Si tiene preguntas, llame a Servicios para Miembros al número que aparece en el reverso de su tarjeta de identificación de miembro. Responda HELP para obtener ayuda. Responda STOP para no recibir más mensajes.\n\nQue tenga un buen día. Adiós."
+                    ], choices: [] }
+                ]
+            },
+            {
+                day: 'At-Home Test Kit', offset: 0, title: 'Barrier captured, kit requested', questions: 4,
+                summary: 'Member answers in their own words. AI maps "the prep scares me" to a procedure-fear barrier, offers a free at-home test kit, and flags a food insecurity need. Plan team gets a kit request and an SDOH alert.',
+                steps: [
+                    { id: '0.0', messages: [
+                        "Hi, this is {hospital} with an important message about a preventive health screening that is covered by your plan. Reply STOP to opt out. Para español, responda ESPAÑOL.",
+                        "Before we continue, can you confirm we are texting with {patient}, or with a family member or caregiver?"
+                    ], choices: [{ text: "Yes, this is me", next: '1.0' }] },
+                    { id: '1.0', messages: [
+                        "Thank you.",
+                        "Our records show you may be due for a colorectal cancer screening. Colorectal cancer is very treatable when it is found early, and your screening is covered at no cost to you.",
+                        "You can get screened with a simple test kit you do at home and mail back, or with a colonoscopy at a doctor's office. How do you feel about getting your screening done?"
+                    ], choices: [{ text: "I know I should, but honestly the colonoscopy prep scares me and I don't want to do it", next: '2.0' }] },
+                    { id: '2.0', messages: [
+                        "Thank you for sharing that. A lot of people feel the same way.",
+                        "The at-home test kit needs no prep and no trip to the doctor. We can mail one to you for free, with easy instructions and a prepaid envelope to send it back.",
+                        "Would you like us to mail you a free at-home test kit?"
+                    ], choices: [{ text: "Yes, that sounds a lot easier. Please send it.", next: '3.0' }] },
+                    { id: '3.0', messages: [
+                        "Great, our team will mail your free test kit to the address we have on file. It should arrive in 5 to 7 business days.",
+                        "One last question. Is there anything that makes it hard to take care of your health right now, like getting a ride to appointments, paying for food or medicine, or anything else we can help with?"
+                    ], choices: [{ text: "Sometimes it's hard to afford groceries at the end of the month", next: '4.0' }] },
+                    { id: '4.0', messages: [
+                        "Thank you for telling us. We'll let our care team know, and someone will reach out to share resources that can help with food.",
+                        "Watch your mailbox for your kit. If you have any questions about your screening, call Member Services at the number on the back of your member ID card. Reply HELP for help. Reply STOP to unsubscribe.\n\nHave a great day. Goodbye."
                     ], choices: [] }
                 ]
             },
